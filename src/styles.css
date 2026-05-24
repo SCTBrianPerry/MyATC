@@ -1,0 +1,1355 @@
+:root {
+  --bg: #050508;
+  --surface: #0b161e;
+  --surface-strong: rgba(11, 22, 30, 0.92);
+  --ui: #00e5ff;
+  --ui-dim: rgba(0, 229, 255, 0.22);
+  --ui-glow: rgba(0, 229, 255, 0.14);
+  --ppi: #00ff41;
+  --ppi-dim: rgba(0, 255, 65, 0.28);
+  --warn: #ff4444;
+  --text: #c8e8f0;
+  --muted: rgba(200, 232, 240, 0.58);
+  --font-data: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --font-head: Rajdhani, "Share Tech", "Segoe UI", system-ui, sans-serif;
+  --map-base: #071018;
+  --map-cyan: #00e5ff;
+  --map-cyan-soft: rgba(0, 229, 255, 0.14);
+  --map-cyan-glow: rgba(0, 229, 255, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(0, 229, 255, 0.08), transparent 36rem),
+    linear-gradient(180deg, #071018 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 6px;
+  height: 100vh;
+  padding: 6px;
+}
+
+.status-strip,
+.instrument,
+.config-card {
+  background: var(--surface-strong);
+  border: 1px solid var(--ui-dim);
+  box-shadow:
+    0 0 18px var(--ui-glow),
+    inset 0 0 32px rgba(0, 0, 0, 0.35);
+}
+
+.status-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 6px 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.brand,
+.config-head h1 {
+  font-family: var(--font-head);
+  color: var(--ui);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.48);
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.field {
+  min-width: max-content;
+}
+
+.field label,
+.field-button label {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+
+.field span,
+.field-button span {
+  color: var(--ui);
+  font-weight: 700;
+}
+
+.field .ppi,
+.field-button .ppi,
+.val {
+  color: var(--ppi);
+}
+
+.field-button {
+  padding: 4px 8px;
+  margin: -4px -8px;
+  color: inherit;
+  text-align: left;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.field-button small {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.field-button:hover,
+.btn:hover {
+  background: rgba(0, 229, 255, 0.08);
+  border-color: var(--ui-dim);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 4px 9px;
+  font-size: 10px;
+  color: var(--ui);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: transparent;
+  border: 1px solid var(--ui-dim);
+  cursor: pointer;
+}
+
+.btn.active {
+  color: var(--ppi);
+  border-color: var(--ppi-dim);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.12);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(165px, 200px) minmax(420px, 1fr) minmax(220px, 280px);
+  gap: 6px;
+  min-height: 0;
+}
+
+.instrument-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.instrument {
+  position: relative;
+  padding: 10px;
+}
+
+.instrument.bracket::before,
+.instrument.bracket::after,
+.config-card::before,
+.config-card::after {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--ui);
+  content: "";
+  pointer-events: none;
+}
+
+.instrument.bracket::before,
+.config-card::before {
+  top: 5px;
+  left: 5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.instrument.bracket::after,
+.config-card::after {
+  right: 5px;
+  bottom: 5px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.instrument h3,
+.detail-panel h3 {
+  margin: 0 0 10px;
+  color: var(--ui);
+  font-family: var(--font-head);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 7px;
+}
+
+.muted,
+.log {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.log .new {
+  color: var(--ppi);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 58px;
+}
+
+.bars span {
+  flex: 1;
+  background: var(--ui);
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.5);
+  opacity: 0.48;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #020406;
+  border: 1px solid var(--ui-dim);
+  box-shadow:
+    inset 0 0 44px rgba(0, 0, 0, 0.9),
+    0 0 22px var(--ui-glow);
+  container: hero / inline-size;
+}
+
+.radar {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.map-layer,
+.sweep,
+.crt,
+.radius-label,
+.ppi-grid,
+.ppi-range,
+.aircraft-layer,
+.trail-layer,
+.tracked-layer,
+.tracked-trail-layer,
+.flight-track-layer,
+.flight-track-trail-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.map-layer,
+.sweep,
+.crt {
+  border-radius: 50%;
+  clip-path: circle(48% at 50% 50%);
+}
+
+.map-layer {
+  background-color: var(--map-base);
+  background-position: center;
+  background-size: cover;
+  /* Night tiles are already blue; avoid hue-rotate (shifts land to red). */
+  filter: brightness(0.9) contrast(1.4) saturate(1.1);
+}
+
+.map-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  clip-path: circle(48% at 50% 50%);
+  background: linear-gradient(165deg, rgba(0, 229, 255, 0.28), rgba(7, 16, 24, 0.55));
+  mix-blend-mode: color;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.map-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  clip-path: circle(48% at 50% 50%);
+  background:
+    radial-gradient(circle at 50% 42%, var(--map-cyan-glow), transparent 54%),
+    radial-gradient(circle at center, transparent 42%, rgba(7, 16, 24, 0.32) 74%, rgba(5, 5, 8, 0.48) 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.sweep {
+  z-index: 3;
+  background: conic-gradient(from 0deg, rgba(0, 255, 65, 0.28), rgba(0, 255, 65, 0.06) 26deg, transparent 54deg);
+  mix-blend-mode: screen;
+  transform-origin: 50% 50%;
+  animation: sweep-rotate linear infinite;
+}
+
+.crt {
+  z-index: 5;
+  background:
+    radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.78) 100%),
+    repeating-linear-gradient(0deg, var(--map-cyan-soft) 0 1px, transparent 1px 4px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.radius-label {
+  top: calc(50% - 48% - 14px);
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: auto;
+  height: auto;
+  inset: auto;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--ppi);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ppi-grid {
+  z-index: 4;
+}
+
+.ppi-grid circle,
+.ppi-grid line {
+  fill: none;
+  stroke: var(--ppi-dim);
+  stroke-width: 0.18;
+}
+
+.ppi-grid text,
+.trail-time {
+  fill: var(--ppi);
+  font-family: var(--font-data);
+  font-size: 2.2px;
+  text-anchor: middle;
+  letter-spacing: 0.15em;
+}
+
+.ppi-range {
+  z-index: 8;
+  pointer-events: none;
+}
+
+.ppi-range circle {
+  fill: none;
+  stroke: var(--ppi);
+  stroke-width: 0.35;
+  filter: drop-shadow(0 0 3px var(--ppi));
+}
+
+.trail-layer {
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: circle(48% at 50% 50%);
+}
+
+.trail-segment {
+  stroke: var(--ppi);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px var(--ppi));
+}
+
+.trail-time-bg {
+  fill: rgba(2, 8, 12, 0.9);
+  stroke: rgba(0, 255, 65, 0.28);
+  stroke-width: 0.06;
+}
+
+.trail-time {
+  text-anchor: start;
+  font-size: 1.75px;
+  fill: rgba(0, 255, 65, 0.92);
+}
+
+.type-search-link {
+  color: var(--ui);
+  text-decoration: none;
+}
+
+.type-search-link:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 6px var(--ui-glow);
+}
+
+.aircraft-layer {
+  z-index: 25;
+  overflow: visible;
+}
+
+.tracked-trail-layer {
+  z-index: 21;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tracked-layer {
+  z-index: 26;
+  overflow: visible;
+}
+
+.flight-track-trail-layer {
+  z-index: 27;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flight-track-layer {
+  z-index: 28;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.aircraft-target.is-flight-tracked .aircraft-symbol {
+  fill: #ffb347;
+  stroke: rgba(255, 240, 210, 0.95);
+  filter: drop-shadow(0 0 4px rgba(255, 179, 71, 0.85));
+}
+
+.flight-track-trail-layer .trail-segment {
+  stroke: #ffb347;
+  filter: drop-shadow(0 0 3px rgba(255, 179, 71, 0.7));
+}
+
+.aircraft-target {
+  cursor: pointer;
+}
+
+.flight-track-panel h3 {
+  margin: 0;
+}
+
+.flight-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.flight-track-dismiss {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.flight-track-controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.flight-track-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 7px;
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui);
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid var(--ui-dim);
+}
+
+.flight-track-input:focus {
+  outline: none;
+  border-color: var(--ui);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.35);
+}
+
+.flight-track-apply {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  font-size: 9px;
+}
+
+.flight-track-refresh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+  padding: 5px 7px;
+  font-size: 9px;
+  line-height: 1.35;
+  background: rgba(0, 229, 255, 0.04);
+  border: 1px solid var(--ui-dim);
+}
+
+.flight-track-refresh[hidden] {
+  display: none;
+}
+
+.flight-track-refresh-label {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.flight-track-countdown {
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui);
+  letter-spacing: 0.08em;
+}
+
+.flight-track-poll-mode {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+.flight-track-body {
+  min-height: 58px;
+}
+
+.flight-track-body .aircraft-list-infobars {
+  padding: 6px 0 0;
+  border-top: 1px solid var(--ui-dim);
+}
+
+.flight-track-hint,
+.flight-track-status {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.flight-track-status-warn {
+  color: #ffb347;
+}
+
+.flight-track-target-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.flight-track-target-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.flight-track-callsign {
+  font-family: var(--font-data);
+  font-size: 12px;
+  color: #ffb347;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 8px rgba(255, 179, 71, 0.45);
+}
+
+.flight-track-destination {
+  font-family: var(--font-data);
+  font-size: 11px;
+  color: var(--ui);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.detail-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.detail-panel-registration {
+  font-family: var(--font-head);
+  font-size: 12px;
+  color: var(--ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.48);
+  min-width: 0;
+}
+
+.detail-panel-destination {
+  font-family: var(--font-data);
+  font-size: 11px;
+  color: var(--ui);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.aircraft-symbol {
+  fill: var(--ppi);
+  fill-opacity: 0.95;
+  stroke: rgba(232, 255, 238, 0.95);
+  stroke-width: 0.14;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2.2px var(--ppi));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.aircraft-list-symbol .aircraft-symbol,
+.aircraft-target .aircraft-symbol {
+  vector-effect: non-scaling-stroke;
+}
+
+.aircraft-tag-group {
+  pointer-events: none;
+}
+
+.aircraft-tag-bg {
+  fill: rgba(2, 8, 12, 0.88);
+  stroke: rgba(0, 229, 255, 0.22);
+  stroke-width: 0.06;
+}
+
+.aircraft-tag {
+  fill: var(--ui);
+  font-family: var(--font-data);
+  font-size: 1.5px;
+  letter-spacing: 0.04em;
+  paint-order: stroke fill;
+  stroke: rgba(2, 8, 12, 0.9);
+  stroke-width: 0.18;
+}
+
+.aircraft-list-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.aircraft-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.aircraft-list-head h3 {
+  margin: 0;
+}
+
+.aircraft-list-collapse-all {
+  flex-shrink: 0;
+  min-height: 22px;
+  padding: 2px 7px;
+  font-size: 9px;
+}
+
+.aircraft-master-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.45) rgba(2, 8, 12, 0.6);
+}
+
+.aircraft-master-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.aircraft-master-list::-webkit-scrollbar-track {
+  background: rgba(2, 8, 12, 0.6);
+  border-left: 1px solid var(--ui-dim);
+}
+
+.aircraft-master-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.35);
+  border: 1px solid var(--ui-dim);
+  box-shadow: 0 0 6px var(--ui-glow);
+}
+
+.aircraft-master-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.52);
+}
+
+.aircraft-list-empty {
+  margin: 0;
+}
+
+.aircraft-list-columns {
+  display: grid;
+  grid-template-columns: 18px 1.4fr 0.9fr 0.8fr 0.7fr;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 0 4px 6px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ui-dim);
+}
+
+.aircraft-list-category {
+  margin-bottom: 8px;
+}
+
+.aircraft-list-category-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 7px 4px;
+  list-style: none;
+  cursor: pointer;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(8, 16, 22, 0.98);
+  color: var(--ppi);
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ui-dim);
+}
+
+.aircraft-list-category-head::-webkit-details-marker {
+  display: none;
+}
+
+.aircraft-list-category-head:hover {
+  background: rgba(0, 255, 65, 0.08);
+}
+
+.aircraft-list-category-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.aircraft-list-category-toggle-all {
+  flex-shrink: 0;
+  min-height: 20px;
+  padding: 1px 6px;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.aircraft-list-category[open] > summary .aircraft-list-group-chevron {
+  transform: rotate(90deg);
+}
+
+.aircraft-list-category-body {
+  padding-left: 4px;
+}
+
+.aircraft-list-category-body .aircraft-list-group-head {
+  top: 34px;
+  z-index: 1;
+  font-size: 10px;
+  color: var(--ui);
+  font-weight: 400;
+  border-bottom: none;
+}
+
+.aircraft-list-group {
+  margin-bottom: 4px;
+}
+
+.aircraft-list-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding: 6px 4px;
+  list-style: none;
+  cursor: pointer;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(11, 22, 30, 0.96);
+  color: var(--ui);
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.aircraft-list-group-head::-webkit-details-marker {
+  display: none;
+}
+
+.aircraft-list-group-head:hover {
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.aircraft-list-group-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aircraft-list-group-count {
+  color: var(--ppi);
+  font-family: var(--font-data);
+  font-size: 10px;
+}
+
+.aircraft-list-group-chevron {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid var(--ui);
+  transition: transform 0.15s ease;
+}
+
+.aircraft-list-group[open] .aircraft-list-group-chevron {
+  transform: rotate(90deg);
+}
+
+.aircraft-list-group-warn .aircraft-list-group-head {
+  color: rgba(255, 180, 120, 0.92);
+}
+
+.aircraft-list-group-warn .aircraft-list-group-count {
+  color: rgba(255, 180, 120, 0.92);
+}
+
+.aircraft-list-group-body {
+  padding-left: 6px;
+  border-left: 1px solid var(--ui-dim);
+  margin-left: 4px;
+  margin-bottom: 6px;
+}
+
+.aircraft-list-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 5px 4px;
+  color: var(--text);
+  font-family: var(--font-data);
+  font-size: 10px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.aircraft-list-row-head {
+  display: grid;
+  grid-template-columns: 18px 1.4fr 0.9fr 0.8fr 0.7fr;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+}
+
+.aircraft-list-symbol {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.aircraft-list-symbol .aircraft-symbol {
+  fill: var(--ppi);
+  stroke: rgba(232, 255, 238, 0.9);
+  stroke-width: 0.12;
+  filter: drop-shadow(0 0 1.5px var(--ppi));
+}
+
+.aircraft-list-infobars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 4px 4px 22px;
+  border-top: 1px solid var(--ui-dim);
+}
+
+.aircraft-list-info-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.aircraft-list-info-row-text {
+  grid-template-columns: 28px 1fr;
+}
+
+.aircraft-list-info-label {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aircraft-list-info-value {
+  color: var(--ui);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.aircraft-list-progress {
+  height: 6px;
+  min-width: 0;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid var(--ui-dim);
+}
+
+.aircraft-list-progress-fill {
+  height: 100%;
+  min-width: 0;
+  background: var(--ui);
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.4);
+  transition: width 0.2s ease;
+}
+
+.aircraft-list-row.is-expanded {
+  padding-bottom: 8px;
+  background: rgba(0, 229, 255, 0.06);
+}
+
+.aircraft-list-row:hover {
+  background: rgba(0, 229, 255, 0.08);
+  border-color: var(--ui-dim);
+}
+
+.aircraft-list-row.is-selected {
+  color: var(--ui);
+  background: rgba(0, 229, 255, 0.12);
+  border-color: var(--ui);
+  box-shadow: 0 0 10px var(--ui-glow);
+}
+
+.aircraft-list-callsign {
+  color: var(--ppi);
+  font-weight: 700;
+}
+
+.aircraft-master-list:has(.is-selected) .aircraft-list-row:not(.is-selected) {
+  opacity: 0.45;
+}
+
+.detail-panel {
+  position: absolute;
+  z-index: 30;
+  top: 14px;
+  left: 14px;
+  width: min(250px, 32cqw);
+  padding: 11px;
+  background: rgba(2, 8, 12, 0.88);
+  border: 1px solid var(--ui-dim);
+  box-shadow: 0 0 16px var(--ui-glow);
+}
+
+.detail-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.config-page {
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 16px;
+  overflow: auto;
+}
+
+.config-card {
+  position: relative;
+  width: min(820px, 100%);
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(11, 24, 34, 0.98), rgba(5, 12, 18, 0.98)), var(--surface);
+}
+
+.config-head h1 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3.5vw, 36px);
+  line-height: 1;
+}
+
+.eyebrow,
+legend {
+  color: var(--ppi);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+fieldset {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid rgba(0, 229, 255, 0.34);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  color: #d8f4fb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 32px;
+  padding: 7px 9px;
+  color: #f0fbff;
+  background: rgba(0, 8, 13, 0.86);
+  border: 1px solid rgba(0, 229, 255, 0.34);
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--ui);
+  box-shadow:
+    0 0 0 2px rgba(0, 229, 255, 0.14),
+    0 0 12px rgba(0, 229, 255, 0.18);
+}
+
+.radio-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.radio-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 7px 9px;
+  color: #f0fbff;
+  background: rgba(0, 8, 13, 0.86);
+  border: 1px solid rgba(0, 229, 255, 0.34);
+}
+
+.radio-card input {
+  width: 14px;
+  min-height: 14px;
+  accent-color: var(--ppi);
+}
+
+.radio-card:has(input:checked) {
+  border-color: rgba(0, 255, 65, 0.76);
+  box-shadow:
+    inset 0 0 20px rgba(0, 255, 65, 0.08),
+    0 0 12px rgba(0, 255, 65, 0.12);
+}
+
+.label-with-help .label-row,
+.opensky-help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.opensky-help-header {
+  margin-top: 4px;
+}
+
+.opensky-help-header strong {
+  color: #f0fbff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.help-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--ui);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  background: rgba(0, 8, 13, 0.86);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.help-trigger:hover,
+.help-trigger:focus-visible {
+  border-color: var(--ui);
+  box-shadow:
+    0 0 0 2px rgba(0, 229, 255, 0.14),
+    0 0 12px rgba(0, 229, 255, 0.22);
+  outline: none;
+}
+
+.help-trigger[aria-expanded="true"] {
+  color: var(--ppi);
+  border-color: rgba(0, 255, 65, 0.6);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.14);
+}
+
+.help-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.help-drawer.is-open {
+  grid-template-rows: 1fr;
+}
+
+.help-drawer[hidden] {
+  display: none;
+}
+
+.help-drawer.is-open:not([hidden]) {
+  display: grid;
+}
+
+.help-drawer-inner {
+  overflow: hidden;
+}
+
+.help-drawer.is-open .help-drawer-inner {
+  padding: 10px 12px;
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  border-top: none;
+}
+
+.help-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: rgba(216, 244, 251, 0.88);
+  line-height: 1.5;
+}
+
+.help-steps li + li {
+  margin-top: 6px;
+}
+
+.help-steps a {
+  color: var(--ui);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.help-steps a:hover {
+  color: var(--ppi);
+}
+
+.help-steps code {
+  font-size: 11px;
+}
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+.upload-row strong {
+  display: block;
+  color: #f0fbff;
+  margin-bottom: 4px;
+}
+
+.upload-row p {
+  margin: 0;
+  color: rgba(216, 244, 251, 0.72);
+  line-height: 1.45;
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-height: 30px;
+  padding: 6px 10px;
+  color: var(--ppi);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(0, 255, 65, 0.45);
+  cursor: pointer;
+}
+
+.file-button input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.grid-2,
+.grid-3 {
+  display: grid;
+  gap: 12px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hidden {
+  display: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.form-message {
+  min-height: 20px;
+  color: var(--ppi);
+  font-weight: 700;
+}
+
+.form-message.error {
+  color: var(--warn);
+}
+
+code {
+  color: var(--ppi);
+}
+
+@keyframes sweep-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@container hero (max-width: 1050px) {
+  .detail-panel {
+    top: auto;
+    bottom: 18px;
+    width: min(320px, calc(100% - 36px));
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .instrument-col {
+    display: none;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    transform: rotate(35deg);
+  }
+
+  .help-drawer {
+    transition: none;
+  }
+}

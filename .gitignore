@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build / cache
+dist/
+build/
+.next/
+.nuxt/
+.vite/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Test / coverage
+coverage/
+
+# Python (if used for tooling)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+#reference Data
+Docs/
+Docs/Reference/
+Docs/Research/
+
+#development data
+mockup/
